@@ -14,7 +14,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-: "${LOCAL_MODEL_API:=gemini/gemini-3.8-flash}"
+: "${LOCAL_MODEL_API:=gemini/gemini-3.5-flash-lite}"
 : "${TASKS:=}"
 : "${TRIALS:=1}"
 export GEMINI_API_KEY="${MODEL_API_KEY:-${GEMINI_API_KEY:-}}"
