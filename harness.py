@@ -51,6 +51,7 @@ from typing import Any
 import openai
 import taskbridge
 
+import contract
 from apps import Apps
 
 MODEL = os.environ["MODEL_NAME"]
@@ -129,6 +130,9 @@ Reply with a short plan, in this order:
 2. The inputs and where the controlling values sit (drawings, geotech logs, schedules, specs, calculations).
 3. The method for each deliverable, step by step, including the codes, tables or formulas to apply.
 4. How to check each deliverable before sending it, and the checks most likely to fail.
+5. Every graded item the statement names (constraint families, register rows, rubric points), how many there are, 
+and which document and clause each one comes from. A graded item counts only when its requirement is also written 
+into the package's own register, so the plan must treat that register as a deliverable in its own right.
 Keep it under 700 words. Name anything ambiguous in the task and the reading you will take.
 
 """ + COMMON_RULES
@@ -146,6 +150,14 @@ record): they are reachable through the app tools, and the project's records liv
 conversation is trimmed.
 - Write deliverables with code or the application tools, then open each one again and confirm it is complete, \
 well-formed and consistent with the numbers.
+- The statement says how the work is graded: build that list as a table in your notes, one row per graded item and \
+per constraint family, and leave nothing in the table without a place in the deliverables where it is satisfied. A \
+register the statement scores needs one row per family, citing the document the clause is in and the clause as the \
+document numbers it - a row whose document, clause or number does not exist there is a wrong row, and too many wrong \
+rows void the whole register.
+- When the criteria publishes a verification example, implement the method, reproduce that example, print your result \
+against the published one, and only then apply the method to the building.
+- Where the statement ships a template, match its file names, sheet names and header rows exactly.
 - When you are done, reply without calling a tool: for each deliverable its path, its format, the key results with \
 units, and any assumption a reviewer must know.
 
@@ -155,6 +167,10 @@ VERIFIER = """\
 You check an engineer's work on a task in a Linux container. You get the task, the plan, and the engineer's summary of \
 what was delivered. Open every deliverable with your tools (bash starts in {workdir}) and check it against the task \
 itself: the path, the format, every item the task asks for, and the key numbers, recomputed independently.
+
+A structural self-check of the container has already run; its report follows the summary. Every gap it lists is real \
+and costs a graded family, so name it again with what to write instead, and rank the engineering gaps below only the \
+ones that void a deliverable outright.
 
 Reply with the single word PASS and nothing else if everything holds. Otherwise reply with a numbered list of gaps, \
 each one concrete enough to fix (what is wrong, where, and what it should be). Rank them by how much they cost.
@@ -260,6 +276,43 @@ class Meter:
         f"{self.calls} model calls, {self.input_tokens} input tokens"
         f" ({self.cached_tokens} cached), {self.output_tokens} output tokens"
     )
+
+
+def structural(report: str) -> int:
+  """Counts the gaps a structural contract report lists.
+
+  Args:
+    report: Output of `contract.check`, or an empty string.
+
+  Returns:
+    The number of gaps, or 0 when the report did not run.
+  """
+  match = re.search(r"STRUCTURAL GAPS \((\d+)\)", report or "")
+  return int(match.group(1)) if match else 0
+
+
+async def check_contract(
+    session: taskbridge.Session, instruction: str
+) -> str:
+  """Runs the structural check without ever letting it cost the task.
+
+  Args:
+    session: Active `taskbridge.Session` for the task.
+    instruction: The task statement.
+
+  Returns:
+    The report, or an empty string when the check could not run.
+  """
+  try:
+    report = await contract.check(session, instruction, session.workdir)
+  except Exception as exc:  # pylint: disable=broad-except
+    # Any failure here belongs to the checker, not to the task.
+    await session.log(f"structural check failed: {type(exc).__name__}: {exc}")
+    return ""
+  await session.log(
+      f"structural check: {structural(report)} gaps\n{report[:2000]}"
+  )
+  return report
 
 
 def clip(text: str) -> str:
@@ -715,6 +768,7 @@ async def solve(session: taskbridge.Session) -> str:
   summary = await agent(
       session, apps, work, tools, until(CHECK_SHARE), meter, final=True
   )
+  audit = await check_contract(session, instruction)
 
   for round_number in range(MAX_FIX_ROUNDS):
     if not room(until(CHECK_SHARE / 2)):
@@ -722,7 +776,8 @@ async def solve(session: taskbridge.Session) -> str:
       break
     review = (
         f"## Task\n{instruction}\n\n## Plan\n{plan}\n\n## The engineer's"
-        f" summary\n{summary}"
+        f" summary\n{summary}\n\n## Structural self-check of the container\n"
+        f"{audit or '(not available)'}"
     )
     verdict = await agent(
         session,
@@ -733,20 +788,28 @@ async def solve(session: taskbridge.Session) -> str:
         meter,
     )
     await session.log(f"verifier round {round_number + 1}:\n{verdict[:1500]}")
-    if verdict.strip("*_. \r\n\t").upper() in ("", "PASS") or not room(WRAP_UP_SEC):
+    passed = verdict.strip("*_. \r\n\t").upper() in ("", "PASS")
+    leftover = structural(audit)
+    if (passed and not leftover) or not room(WRAP_UP_SEC):
       break
-    work.append({
-        "role": "user",
-        "content": (
-            "A reviewer checked your files and found these gaps:\n"
-            f"{verdict}\n\nFix them in the container, re-check each fix, then"
-            " reply with your updated summary."
-        ),
-    })
+    fix = "A reviewer checked your files and found these gaps:\n"
+    if not passed:
+      fix += f"{verdict}\n\n"
+    if leftover:
+      fix += (
+          "A structural self-check of the container found these as well, and"
+          f" each one costs a graded item:\n{audit}\n\n"
+      )
+    fix += (
+        "Fix them in the container, re-check each fix, then reply with your"
+        " updated summary."
+    )
+    work.append({"role": "user", "content": fix})
     summary = (
         await agent(session, apps, work, tools, WRAP_UP_SEC, meter, final=True)
         or summary
     )
+    audit = await check_contract(session, instruction)
 
   await session.log(f"done: {meter.line()}")
   if not summary:
