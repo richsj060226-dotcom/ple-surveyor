@@ -25,14 +25,20 @@ echo "env: HF_TOKEN=${#HF_TOKEN} MODEL_API_KEY=${#MODEL_API_KEY} GEMINI_API_KEY=
 # a full dev-set run that would only fail at grading time.
 MODEL_ID="${LOCAL_MODEL_API#*/}"
 if [ -n "${GEMINI_API_KEY}" ]; then
-  PREFLIGHT=$(curl -s -o /dev/null -w '%{http_code}' \
-    -X POST "https://generativelanguage.googleapis.com/v1beta/models/${MODEL_ID}:generateContent" \
-    -H 'Content-Type: application/json' \
-    -H "x-goog-api-key: ${GEMINI_API_KEY}" \
-    -d '{"contents":[{"parts":[{"text":"ping"}]}]}')
-  echo "model preflight: ${MODEL_ID} -> HTTP ${PREFLIGHT}"
+  PREFLIGHT=000
+  for attempt in 1 2 3 4; do
+    PREFLIGHT=$(curl -s -o /dev/null -w '%{http_code}' \
+      -X POST "https://generativelanguage.googleapis.com/v1beta/models/${MODEL_ID}:generateContent" \
+      -H 'Content-Type: application/json' \
+      -H "x-goog-api-key: ${GEMINI_API_KEY}" \
+      -d '{"contents":[{"parts":[{"text":"ping"}]}]}')
+    echo "model preflight: ${MODEL_ID} -> HTTP ${PREFLIGHT} (attempt ${attempt})"
+    [ "${PREFLIGHT}" = "200" ] && break
+    [ "${PREFLIGHT}" = "429" ] || break
+    sleep 20
+  done
   if [ "${PREFLIGHT}" != "200" ]; then
-    echo "::error::model preflight failed (HTTP ${PREFLIGHT}); check MODEL_API_KEY and the model id"
+    echo "::error::model preflight failed (HTTP ${PREFLIGHT}); check MODEL_API_KEY, the model id, or the free-tier quota"
     exit 1
   fi
 fi
