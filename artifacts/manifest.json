@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-11T07:36:11Z",
+  "created": "2026-12-11T11:17:47Z",
   "harness": {
     "name": "ple-surveyor",
     "model_api": "gemini/gemini-3.5-flash-lite",
@@ -23,17 +23,17 @@
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40",
       "tests/mock_eval.py": "100644 8bf3a7082485e5ce0721c5b86b075c74a1f2e6ea"
     },
-    "commit": "e232444b0c270a16294149cca85abea0a77de632",
+    "commit": "0857d961687cc91ad23e8e7654faa63c0f51e47e",
     "dirty": true
   },
   "tasks": {
     "fire-test-validation-memo": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261211-063946",
       "trial": "fire-test-validation-memo__q52xyYk",
       "ended": "ok",
       "reward": 1.0,
       "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/output/CFDME-2025-041_deliverable_manifest.xlsx": "afbaa9671b102b90eb66dc4c781f0b60bd193611",
         "app/files/output/CFDME-2025-041_peer_review_checklist.docx": "de4735108e50a67d02924a61bee17925180a0c5d",
@@ -44,12 +44,12 @@
       "skipped": []
     },
     "footing-settlement-verification": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261211-063946",
       "trial": "footing-settlement-verification__DY3Crwk",
       "ended": "ok",
       "reward": 0.306452,
       "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/.surveyor/notes.md": "6228cc82b6775f43e94df0b7b00b0d1e67b98083",
         "filesystem/Thelbridge_Verification_Memo_Item051_BlockC.docx": "108bbb2fa6b226a96ac54fab673b2389fd076f64",
@@ -60,16 +60,82 @@
       "skipped": []
     },
     "wind-diaphragm-shear": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261211-063946",
       "trial": "wind-diaphragm-shear__Kuiim6d",
       "ended": "ok",
       "reward": 0.071429,
       "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/final_batch4__structural_task5_wind_diaphragm_shear__blind/output/submission.zip": "2895280d630f9417a95b253301eebae47ab2bd68"
       },
       "final_message": "bec2352495cef48303d808d29e8ec6a54d3ff097",
+      "deleted": [],
+      "skipped": []
+    },
+    "engineers-estimate-check": {
+      "run": "ple-surveyor-20261211-083233",
+      "trial": "engineers-estimate-check__bSMakjZ",
+      "ended": "ok",
+      "reward": 0.086957,
+      "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/tools/.apps_data/.coordinator/config/config.json": "f7b7354d29a0cf2c3ed1d97a7e92fc3782b2c6eb",
+        "filesystem/.surveyor/notes.md": "b823223b8b92d043548ee3623f223ce6950edeb6",
+        "filesystem/Correspondence/Client/Memo_to_Callaway_2026-10-31.docx": "3219168a599fb30dd653f72f138259c170ec5ba8",
+        "filesystem/Correspondence/DSR_Ph3_Resubmittal_Tracker.xlsx": "f0641f8c425f60a676002d4f8936dd7ae358fbd7",
+        "filesystem/Design-Drafting/Phase 3/DSR_Ph3_QAQC_Checklist.xlsx": "8494d2b4d2b447e95250bf80c2777a8226600e95",
+        "filesystem/generate_memo.py": "704bea584a1dcb12cdeb13fd2434d98d609d2824"
+      },
+      "final_message": "bc60ca58073c9bb7db26d98ed9137d70c8277fe5",
+      "deleted": [],
+      "skipped": []
+    },
+    "fill-compaction-acceptance": {
+      "run": "ple-surveyor-20261211-083233",
+      "trial": "fill-compaction-acceptance__SuXVAF8",
+      "ended": "ok",
+      "reward": 0.694444,
+      "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/.surveyor/notes.md": "6f3a8164f5a302a86737e59ce2abbc0454a70798",
+        "filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx": "6f32fa57444c2cd6e0bae21c8d5b0cf1033d104f",
+        "filesystem/generate_doc.py": "bfa3ef27a888f97e1f2a20edb462ddda731ac789"
+      },
+      "final_message": "7de28a0e3023fba982e512406eb36a4106060f06",
+      "deleted": [],
+      "skipped": []
+    },
+    "landscape-sheet-revision": {
+      "run": "ple-surveyor-20261211-083233",
+      "trial": "landscape-sheet-revision__frCqub3",
+      "ended": "ok",
+      "reward": 0.103896,
+      "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/output/DSR_Ph3_Resubmittal_Tracker.xlsx": "090c29617948220f9f6d244f532f230a6d5550ec",
+        "app/files/output/Memo_to_Callaway_10312026.docx": "d99d5878e088c93fcf47611980107394b182c9f5"
+      },
+      "final_message": "5f18c9c908fe74f41c80f286ec6252ed2e520c05",
+      "deleted": [],
+      "skipped": []
+    },
+    "shoring-design-verification": {
+      "run": "ple-surveyor-20261211-083233",
+      "trial": "shoring-design-verification__aLqVmtr",
+      "ended": "ok",
+      "reward": 0.155738,
+      "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/.surveyor/notes.md": "693e72002c1cde5c2450e30703223836bdc49841",
+        "filesystem/Birchwood/PackageA/00_Program/Thelbridge_Verification_Register_PkgA.xlsx": "66de0632afd52d268cdd6de22f29954a7fa47693",
+        "filesystem/Thelbridge_Verification_Memo_Item048_BlockB.docx": "bea4783f7b639c7f78c9069cfa35da13e55e3b63"
+      },
+      "final_message": "147ebf6cf82c9e25257d92297ce0f4ba6a1c185a",
       "deleted": [],
       "skipped": []
     }
