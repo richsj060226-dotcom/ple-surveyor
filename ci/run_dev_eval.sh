@@ -19,6 +19,8 @@ cd "$ROOT"
 : "${TRIALS:=1}"
 export GEMINI_API_KEY="${MODEL_API_KEY:-${GEMINI_API_KEY:-}}"
 
+echo "env: HF_TOKEN=${#HF_TOKEN} MODEL_API_KEY=${#MODEL_API_KEY} GEMINI_API_KEY=${#GEMINI_API_KEY} chars"
+
 # Free disk: the task images are large.
 if [ -d /usr/share/dotnet ]; then
   sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
