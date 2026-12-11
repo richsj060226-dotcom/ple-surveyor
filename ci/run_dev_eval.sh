@@ -14,6 +14,11 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
+# actions/checkout makes a shallow clone. The kit clones this repository's
+# history for the build and failed with "git clone took longer than 300 s" on
+# a shallow source, so take the full history first (the public entry is small).
+git fetch --unshallow --tags 2>/dev/null || true
+
 : "${LOCAL_MODEL_API:=gemini/gemini-3.5-flash-lite}"
 : "${TASKS:=}"
 : "${TRIALS:=1}"
