@@ -45,6 +45,7 @@ import asyncio
 import json
 import os
 import re
+import time
 from typing import Any
 
 import openai
@@ -61,6 +62,10 @@ EFFORT = os.environ.get("REASONING_EFFORT") or (
 )
 # Time kept back at the end of the task for the final summary.
 WRAP_UP_SEC = 240
+# A run with a model of our own (dev, not google-cloud/*) is capped so that a
+# single dev task does not spend the whole six-hour task clock.
+DEV_RUN = not MODEL.startswith("google-cloud/")
+DEV_CAP_SEC = 1_500 if DEV_RUN else 0
 WRAP_UP = {
     "role": "user",
     "content": "Time is nearly up. Stop working and reply with your summary.",
@@ -638,6 +643,18 @@ async def solve(session: taskbridge.Session) -> str:
     The final summary message for the graders.
   """
   total = session.time_left()
+  if DEV_CAP_SEC and (total is None or total > DEV_CAP_SEC):
+    deadline = time.monotonic() + DEV_CAP_SEC
+    real_time_left = session.time_left
+
+    def capped_time_left() -> float | None:
+      """Time left under this dev run's own cap."""
+      left = real_time_left()
+      remain = deadline - time.monotonic()
+      return max(0.0, remain) if left is None else max(0.0, min(left, remain))
+
+    session.time_left = capped_time_left  # type: ignore[method-assign]
+    total = session.time_left()
   meter = Meter()
   apps = Apps(session)
   if apps.present:
