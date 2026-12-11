@@ -1,0 +1,32 @@
+name: dev-eval
+on:
+  workflow_dispatch:
+    inputs:
+      tasks:
+        description: "task ids, comma separated (empty = all)"
+        default: ""
+      model:
+        description: "local model api"
+        default: "gemini/gemini-3.8-flash"
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run dev set
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+          LOCAL_MODEL_API: ${{ inputs.model }}
+          TASKS: ${{ inputs.tasks }}
+        run: bash ci/run_dev_eval.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dev-run
+          path: |
+            kit/runs/**
+            artifacts/**
