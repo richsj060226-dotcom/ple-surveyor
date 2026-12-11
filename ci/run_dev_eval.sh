@@ -21,6 +21,22 @@ export GEMINI_API_KEY="${MODEL_API_KEY:-${GEMINI_API_KEY:-}}"
 
 echo "env: HF_TOKEN=${#HF_TOKEN} MODEL_API_KEY=${#MODEL_API_KEY} GEMINI_API_KEY=${#GEMINI_API_KEY} chars"
 
+# Fail fast when the model key or model id is wrong: one cheap call here saves
+# a full dev-set run that would only fail at grading time.
+MODEL_ID="${LOCAL_MODEL_API#*/}"
+if [ -n "${GEMINI_API_KEY}" ]; then
+  PREFLIGHT=$(curl -s -o /dev/null -w '%{http_code}' \
+    -X POST "https://generativelanguage.googleapis.com/v1beta/models/${MODEL_ID}:generateContent" \
+    -H 'Content-Type: application/json' \
+    -H "x-goog-api-key: ${GEMINI_API_KEY}" \
+    -d '{"contents":[{"parts":[{"text":"ping"}]}]}')
+  echo "model preflight: ${MODEL_ID} -> HTTP ${PREFLIGHT}"
+  if [ "${PREFLIGHT}" != "200" ]; then
+    echo "::error::model preflight failed (HTTP ${PREFLIGHT}); check MODEL_API_KEY and the model id"
+    exit 1
+  fi
+fi
+
 # Free disk: the task images are large.
 if [ -d /usr/share/dotnet ]; then
   sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
