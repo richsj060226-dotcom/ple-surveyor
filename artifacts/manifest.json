@@ -1,11 +1,11 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-11T11:17:47Z",
+  "created": "2026-12-11T13:18:31Z",
   "harness": {
     "name": "ple-surveyor",
     "model_api": "gemini/gemini-3.5-flash-lite",
-    "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
+    "tree": "2dd209e82ccddeec72975eba77efc56cd9445d90b1d960379d3ccce83ea0c447",
     "files": {
       ".github/workflows/dev-eval.yml": "100644 9c9ed99af6aeefb8575d31af0dc4dd936263ce73",
       ".gitignore": "100644 4baa8a89837741346c7ff6b1cec1013c1adc9f03",
@@ -13,7 +13,7 @@
       "README.md": "100644 d7324c6ccf234de699dad1130e483be4c34615a6",
       "apps.py": "100644 23280cb4d0879727ae644fa14fc2721c56f1ec17",
       "ci/dev-eval.workflow.yml.txt": "100644 9c9ed99af6aeefb8575d31af0dc4dd936263ce73",
-      "ci/run_dev_eval.sh": "100755 040af479764677204458b120cbf6c8c04b696da2",
+      "ci/run_dev_eval.sh": "100755 1042c8dc38b19361508fea60d81630bcdf032677",
       "contract.py": "100644 8c94ee72c01c08269771dd135eafe0c914208feb",
       "harness.py": "100644 b962076b9605405d9947becf17299f204e755d69",
       "kit": "160000 5cf736f8b6e6f28eea71cae52de0c3bedaa88fa2",
@@ -23,7 +23,7 @@
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40",
       "tests/mock_eval.py": "100644 8bf3a7082485e5ce0721c5b86b075c74a1f2e6ea"
     },
-    "commit": "0857d961687cc91ad23e8e7654faa63c0f51e47e",
+    "commit": "1e6a850bfd0813ed85797f7be2af69329ea4800d",
     "dirty": true
   },
   "tasks": {
@@ -74,12 +74,12 @@
       "skipped": []
     },
     "engineers-estimate-check": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261211-083233",
       "trial": "engineers-estimate-check__bSMakjZ",
       "ended": "ok",
       "reward": 0.086957,
       "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/tools/.apps_data/.coordinator/config/config.json": "f7b7354d29a0cf2c3ed1d97a7e92fc3782b2c6eb",
         "filesystem/.surveyor/notes.md": "b823223b8b92d043548ee3623f223ce6950edeb6",
@@ -93,12 +93,12 @@
       "skipped": []
     },
     "fill-compaction-acceptance": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261211-083233",
       "trial": "fill-compaction-acceptance__SuXVAF8",
       "ended": "ok",
       "reward": 0.694444,
       "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/.surveyor/notes.md": "6f3a8164f5a302a86737e59ce2abbc0454a70798",
         "filesystem/Thelbridge_Materials_Acceptance_Fill_Compaction_2026-0708.docx": "6f32fa57444c2cd6e0bae21c8d5b0cf1033d104f",
@@ -109,12 +109,12 @@
       "skipped": []
     },
     "landscape-sheet-revision": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261211-083233",
       "trial": "landscape-sheet-revision__frCqub3",
       "ended": "ok",
       "reward": 0.103896,
       "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/files/output/DSR_Ph3_Resubmittal_Tracker.xlsx": "090c29617948220f9f6d244f532f230a6d5550ec",
         "app/files/output/Memo_to_Callaway_10312026.docx": "d99d5878e088c93fcf47611980107394b182c9f5"
@@ -124,18 +124,55 @@
       "skipped": []
     },
     "shoring-design-verification": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261211-083233",
       "trial": "shoring-design-verification__aLqVmtr",
       "ended": "ok",
       "reward": 0.155738,
       "tree": "597a091b6ede3631601cf1ac8eb9becbcc431a112feb9b3df1370e776cdb0d87",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/.surveyor/notes.md": "693e72002c1cde5c2450e30703223836bdc49841",
         "filesystem/Birchwood/PackageA/00_Program/Thelbridge_Verification_Register_PkgA.xlsx": "66de0632afd52d268cdd6de22f29954a7fa47693",
         "filesystem/Thelbridge_Verification_Memo_Item048_BlockB.docx": "bea4783f7b639c7f78c9069cfa35da13e55e3b63"
       },
       "final_message": "147ebf6cf82c9e25257d92297ce0f4ba6a1c185a",
+      "deleted": [],
+      "skipped": []
+    },
+    "fire-solve-convergence": {
+      "run": "ple-surveyor-20261211-123919",
+      "trial": "fire-solve-convergence__p2GXYxU",
+      "ended": "ok",
+      "reward": 1.0,
+      "tree": "2dd209e82ccddeec72975eba77efc56cd9445d90b1d960379d3ccce83ea0c447",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/.surveyor/notes.md": "0b640692d103c72a96f0c12a90848102a430846e",
+        "filesystem/CFDME-2025-041_transient_solve_disposition_revA.docx": "405b930678e445062e3c16fbb20e469666f0b584",
+        "filesystem/Firm/QA/CFDME_QA_Verification_Standard_rev3.txt": "e280e1bd0c3c268b11c195208ac5b1d8329c8017",
+        "filesystem/Firm/Standards/CFDME_Modeling_Standards_Fire_rev4.txt": "03aa042b3f05d41888337b8ac509987703449f04",
+        "filesystem/Firm/Standards/CFDME_Standards_Digest_rev1.txt": "2151d6c6ded665f59c730453d9a0998271274b94",
+        "filesystem/Projects/CFDME-2025-041_Ocotillo_WUI/Contracts/CFDME-2025-041_SOW_signed_20251008.txt": "299fc37345e9456d89a7561f96fbfc1dd3f3e726",
+        "filesystem/Projects/CFDME-2025-041_Ocotillo_WUI/Reports/CFDME-2025-041_windload_basis_memo.txt": "cddcac007119957db6618647a0c44df78f6f9ce5",
+        "filesystem/generate_disposition.py": "0470a652cc2d3100bb43a7ebdabb898265981c44"
+      },
+      "final_message": "6173a854749bf808dbdee8e5af2c31ede9f2dc9f",
+      "deleted": [],
+      "skipped": []
+    },
+    "les-mesh-resolution": {
+      "run": "ple-surveyor-20261211-123919",
+      "trial": "les-mesh-resolution__Gc8Rvpv",
+      "ended": "ok",
+      "reward": 0.329268,
+      "tree": "2dd209e82ccddeec72975eba77efc56cd9445d90b1d960379d3ccce83ea0c447",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "filesystem/.surveyor/notes.md": "e84c0340ac827148930f27f435513d6bd0eb3a1b",
+        "filesystem/CFDME-2025-041_resolution_note_revA.docx": "116c88ead4db06f0dc71022ee18a6fa79c08c198",
+        "filesystem/generate_note.py": "bcbfc7e8e5f277c8df6d78ac4409a219197dd49f"
+      },
+      "final_message": "a4c5f5253ebd708a43fbc11f28d8be44d3941364",
       "deleted": [],
       "skipped": []
     }
