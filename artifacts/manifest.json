@@ -1,7 +1,7 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-14T10:17:21Z",
+  "created": "2026-12-15T09:21:30Z",
   "harness": {
     "name": "ple-surveyor",
     "model_api": "gemini/gemini-3.5-flash-lite",
@@ -23,7 +23,7 @@
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40",
       "tests/mock_eval.py": "100644 8bf3a7082485e5ce0721c5b86b075c74a1f2e6ea"
     },
-    "commit": "5245394a4ebddbc1b87b984814ee7ca3dc3556e2",
+    "commit": "02894b1f9fb73b8c6b315b76835a84d8d553994e",
     "dirty": true
   },
   "tasks": {
@@ -431,12 +431,12 @@
       "skipped": []
     },
     "backfeed-energization-reply": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261214-084427",
       "trial": "backfeed-energization-reply__eu5Cae9",
       "ended": "ok",
       "reward": 0.163934,
       "tree": "2dd209e82ccddeec72975eba77efc56cd9445d90b1d960379d3ccce83ea0c447",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "app/output/.helpers_cache/db_diff.log": "7e0b61077f6b17b8d26b1129bedbf2055606e0ab",
         "app/output/.helpers_cache/db_diff.txt": "69695b03866edf6587114d5c4c5fc655bf52e6e0",
@@ -549,12 +549,12 @@
       "skipped": []
     },
     "eor-review-corrections": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261214-084427",
       "trial": "eor-review-corrections__sxTCE6u",
       "ended": "ok",
       "reward": 0.082745,
       "tree": "2dd209e82ccddeec72975eba77efc56cd9445d90b1d960379d3ccce83ea0c447",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/dc_structural__eor_revision__blind/output/submission.zip": "b9938a35b580d15adf83ea18f2c3d2576ae23b6d"
       },
@@ -563,16 +563,58 @@
       "skipped": []
     },
     "foundation-strategy": {
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "run": "ple-surveyor-20261214-084427",
       "trial": "foundation-strategy__dog34W7",
       "ended": "ok",
       "reward": 0.196875,
       "tree": "2dd209e82ccddeec72975eba77efc56cd9445d90b1d960379d3ccce83ea0c447",
-      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
         "filesystem/dc_structural__foundation_strategy__blind/output/submission.zip": "112eb133151da6ada7bccdbbdaf2d9dce7a43be2"
       },
       "final_message": "0411f8f7b73115bb3ef60c749dcadf75c9a2ff80",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-center-site-model": {
+      "run": "ple-surveyor-20261215-083948",
+      "trial": "data-center-site-model__kqt4W5Y",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "2dd209e82ccddeec72975eba77efc56cd9445d90b1d960379d3ccce83ea0c447",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/frontier__DCBim__p6_002/submission/model.ifc": "84173322d97d18117ee5abc0b54734624cae1084"
+      },
+      "final_message": "48a6b3a3ccd0e2b888ec12e31ecfda996200a7fc",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing": {
+      "run": "ple-surveyor-20261215-083948",
+      "trial": "data-hall-mep-routing__WXtVoUf",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "2dd209e82ccddeec72975eba77efc56cd9445d90b1d960379d3ccce83ea0c447",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/dc_model__hall_seed000_d000__mep_routing/output/solution.py": "d9b6d6a979d772b375b06f0a385fa6edd7ea3b0c"
+      },
+      "final_message": "bb6af299016de0ef9483191ff3e3dcbd118c3a01",
+      "deleted": [],
+      "skipped": []
+    },
+    "data-hall-mep-routing-offset": {
+      "run": "ple-surveyor-20261215-083948",
+      "trial": "data-hall-mep-routing-offset__qGXxcq2",
+      "ended": "ok",
+      "reward": 0.0,
+      "tree": "2dd209e82ccddeec72975eba77efc56cd9445d90b1d960379d3ccce83ea0c447",
+      "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
+      "files": {
+        "app/files/dc_model__hall_seed005_d100__mep_routing/output/solution.py": "ded8e22c403f2690f0bb5510c93b81c582bb4e2d"
+      },
+      "final_message": "4ad095ad5a259f8edf4e66cc144486018f8fe7e7",
       "deleted": [],
       "skipped": []
     }
